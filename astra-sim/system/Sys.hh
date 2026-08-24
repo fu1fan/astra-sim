@@ -262,6 +262,7 @@ class Sys : public Callable {
     AstraMemoryAPI* remote_mem;
     AstraMemoryAPI* cxl_mem;
     AstraMemoryAPI* storage_mem;
+    AstraMemoryAPI* hbf_mem;
 
     // memory bus
     MemBus* memBus;

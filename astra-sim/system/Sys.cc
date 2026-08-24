@@ -182,6 +182,11 @@ Sys::Sys(int id,
             // currently do nothing
             this->storage_mem = mem;
         }
+        else if (loc == MemoryLocationType::HBF_MEMORY) {
+            // std::cout << "Detected HBF_MEMORY" << std::endl;
+            this->hbf_mem = mem;
+            this->hbf_mem->set_sys(id, this);
+        }
         else {
             std::cout << "location type " << (int)loc << std::endl;
             sys_panic("Unsupported memory location type");

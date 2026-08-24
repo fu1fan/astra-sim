@@ -364,6 +364,15 @@ int main(int argc, char* argv[]) {
         std::remove(path.c_str()); 
       }
 
+      // hbf memory
+      if (mem_json.contains("hbf_mem") && mem_json["hbf_mem"].is_object()) {
+        json j = mem_json["hbf_mem"];
+        j["memory-location"] = "HBF_MEMORY";
+        auto path = save_json_to_tmp(j, "hbf_mem");
+        memory_levels.push_back(std::make_unique<AnalyticalMemory>(path));
+        std::remove(path.c_str()); 
+      }
+
       ::rmdir("tmp_mem");
     }
 

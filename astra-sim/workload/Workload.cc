@@ -234,6 +234,10 @@ void Workload::issue_mem(shared_ptr<Chakra::ETFeederNode> node) {
             // storage memory access
             sys->storage_mem->issue(node->tensor_size(), wlhd);
             break;
+        case MemoryLocationType::HBF_MEMORY:
+            // HBF memory access
+            sys->hbf_mem->issue(node->tensor_size(), wlhd);
+            break;
         case MemoryLocationType::INVALID_MEMORY:
         default:
             // invalid memory access
